@@ -91,6 +91,17 @@ ol.works p q{quotes:none;font-style:normal}
 .tools{font-size:14.5px;color:var(--ink2);letter-spacing:.06em;line-height:2.5}
 .tools i{font-style:normal;color:var(--ink3);padding:0 .55em}
 
+
+/* 小戏 */
+.gamebox{display:flex;flex-direction:column;align-items:center;gap:14px;padding:6px 0 2px}
+#game{
+  width:min(300px,100%);height:auto;display:block;
+  border:1px solid var(--line);background:#efe8db;
+  touch-action:none;cursor:pointer;image-rendering:pixelated;
+}
+.gmeta{display:flex;gap:26px;font-size:13px;color:var(--ink2);letter-spacing:.12em}
+.gmeta b{color:var(--seal);font-weight:500}
+
 /* 尾 */
 footer{
   padding:clamp(56px,9vh,92px) 0 88px;border-top:1px solid var(--line);
@@ -164,7 +175,16 @@ footer{
     </p>
   </section>
 
+  <section class="fade d3">
+    <h2 class="sec-title"><span class="num">四</span>小戏<span class="ln"></span></h2>
+    <div class="gamebox">
+      <canvas id="game" width="300" height="300" aria-label="贪吃"></canvas>
+      <div class="gmeta"><span>得分 <b id="score">0</b></span><span>滑动或方向键</span></div>
+    </div>
+  </section>
+
   <footer class="fade d3">
+
     <p class="quote">没有理想，只有自由。</p>
     <div class="sig">
       <a href="https://github.com/tzk321" target="_blank" rel="noopener">github</a><br>
@@ -173,5 +193,97 @@ footer{
   </footer>
 
 </div>
+<script>
+(function(){
+  var cv=document.getElementById('game'), ctx=cv.getContext('2d');
+  var N=15, S=cv.width/N;
+  var snake, dir, nextDir, food, score, timer=null, over=true, started=false;
+  var el=document.getElementById('score');
+
+  function placeFood(){
+    do{ food={x:(Math.random()*N)|0, y:(Math.random()*N)|0}; }
+    while(snake.some(function(s){return s.x===food.x&&s.y===food.y;}));
+  }
+  function reset(){
+    snake=[{x:7,y:7},{x:6,y:7},{x:5,y:7}];
+    dir={x:1,y:0}; nextDir={x:1,y:0};
+    score=0; over=false; started=false;
+    el.textContent='0'; placeFood(); draw();
+  }
+  function overlay(t1,t2){
+    ctx.fillStyle='rgba(244,239,230,.88)';
+    ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.fillStyle='#25221e'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.font='500 22px "Songti SC","Noto Serif CJK SC",serif';
+    ctx.fillText(t1, cv.width/2, cv.height/2-12);
+    ctx.fillStyle='#8a8377'; ctx.font='13px "Songti SC","Noto Serif CJK SC",serif';
+    ctx.fillText(t2, cv.width/2, cv.height/2+18);
+  }
+  function draw(){
+    ctx.fillStyle='#efe8db'; ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.strokeStyle='rgba(37,34,30,.055)'; ctx.lineWidth=1;
+    for(var i=1;i<N;i++){
+      ctx.beginPath();ctx.moveTo(i*S,0);ctx.lineTo(i*S,cv.height);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(0,i*S);ctx.lineTo(cv.width,i*S);ctx.stroke();
+    }
+    ctx.fillStyle='#a63a2e';
+    ctx.fillRect(food.x*S+4, food.y*S+4, S-8, S-8);
+    for(var j=0;j<snake.length;j++){
+      ctx.fillStyle = j===0 ? '#25221e' : 'rgba(37,34,30,.78)';
+      ctx.fillRect(snake[j].x*S+2, snake[j].y*S+2, S-4, S-4);
+    }
+    if(over && started) overlay('完了','点一下重来');
+    else if(!started) overlay('小戏','点一下开始');
+  }
+  function step(){
+    if(!started||over) return;
+    dir=nextDir;
+    var h={x:snake[0].x+dir.x, y:snake[0].y+dir.y};
+    if(h.x<0||h.y<0||h.x>=N||h.y>=N||snake.some(function(s){return s.x===h.x&&s.y===h.y;})){
+      over=true; clearInterval(timer); timer=null; draw(); return;
+    }
+    snake.unshift(h);
+    if(h.x===food.x&&h.y===food.y){ score++; el.textContent=score; placeFood(); }
+    else snake.pop();
+    draw();
+  }
+  function start(){
+    if(over){ reset(); }
+    started=true; over=false;
+    if(timer) clearInterval(timer);
+    timer=setInterval(step,145);
+    draw();
+  }
+  function turn(x,y){
+    if(x===-dir.x&&y===-dir.y) return;
+    nextDir={x:x,y:y};
+  }
+  cv.addEventListener('click',function(){ if(!started||over) start(); });
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowUp'||k==='w'||k==='W'){ e.preventDefault(); turn(0,-1); if(!started&&e.target===document.body) {} }
+    else if(k==='ArrowDown'||k==='s'||k==='S'){ e.preventDefault(); turn(0,1); }
+    else if(k==='ArrowLeft'||k==='a'||k==='A'){ e.preventDefault(); turn(-1,0); }
+    else if(k==='ArrowRight'||k==='d'||k==='D'){ e.preventDefault(); turn(1,0); }
+  });
+  var sx=0, sy=0, moved=false;
+  cv.addEventListener('touchstart',function(e){
+    var t=e.changedTouches[0]; sx=t.clientX; sy=t.clientY; moved=false;
+  },{passive:true});
+  cv.addEventListener('touchmove',function(e){
+    if(!started||over) return;
+    e.preventDefault();
+    var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy;
+    if(Math.abs(dx)<18&&Math.abs(dy)<18) return;
+    if(!moved){
+      if(Math.abs(dx)>Math.abs(dy)) turn(dx>0?1:-1,0); else turn(0,dy>0?1:-1);
+      moved=true;
+    }
+  },{passive:false});
+  cv.addEventListener('touchend',function(){ if(!started||over) start(); });
+  reset();
+})();
+</script>
 </body>
+
 </html>
