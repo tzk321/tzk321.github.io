@@ -9,9 +9,8 @@
 <style>
 :root{
   --paper:#f4efe6;
-  --paper2:#efe8db;
   --ink:#25221e;
-  --ink2:#6a645a;
+  --ink2:#655f55;
   --ink3:#9a9387;
   --line:#d8d0c0;
   --seal:#a63a2e;
@@ -20,151 +19,101 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{
-  background:var(--paper);
-  color:var(--ink);
-  font-family:var(--serif);
-  font-size:16px;line-height:1.95;
-  -webkit-font-smoothing:antialiased;
-  position:relative;
-  overflow-x:hidden;
+  background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:16px;line-height:1.95;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative;
 }
-/* 纸上淡痕 */
 body::before{
   content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
-    radial-gradient(55% 40% at 78% 6%,rgba(166,58,46,.045),transparent 70%),
-    radial-gradient(50% 45% at 6% 92%,rgba(90,70,40,.05),transparent 70%),
-    radial-gradient(80% 60% at 50% 50%,rgba(255,255,255,.35),transparent 70%);
+    radial-gradient(55% 40% at 78% 6%,rgba(166,58,46,.04),transparent 70%),
+    radial-gradient(50% 45% at 6% 92%,rgba(90,70,40,.045),transparent 70%),
+    radial-gradient(80% 60% at 50% 50%,rgba(255,255,255,.3),transparent 70%);
 }
-.wrap{max-width:840px;margin:0 auto;padding:0 26px}
-a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .25s,color .25s}
+.wrap{max-width:860px;margin:0 auto;padding:0 26px}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line);transition:.25s}
 a:hover{color:var(--seal);border-color:var(--seal)}
 
 /* 头 */
 header.poem{
-  min-height:78vh;
-  display:grid;
-  grid-template-columns:auto 1fr;
-  gap:clamp(30px,7vw,70px);
-  align-items:center;
-  padding:clamp(60px,12vh,120px) 0 50px;
-  position:relative;
+  min-height:76vh;display:grid;grid-template-columns:auto 1fr;
+  gap:clamp(28px,7vw,64px);align-items:center;
+  padding:clamp(60px,12vh,120px) 0 50px;position:relative;
 }
 .name{
-  writing-mode:vertical-rl;
-  font-size:clamp(70px,15vw,140px);
-  font-weight:500;
-  letter-spacing:.14em;
-  line-height:1;
-  color:var(--ink);
-  opacity:.94;
+  writing-mode:vertical-rl;font-size:clamp(70px,15vw,136px);
+  font-weight:500;letter-spacing:.16em;line-height:1;color:var(--ink);opacity:.95;
 }
-.intro{max-width:420px}
-.lead{
-  font-size:clamp(19px,2.6vw,25px);
-  line-height:2.05;
-  letter-spacing:.06em;
-  color:var(--ink);
-}
+.intro{max-width:430px}
+.lead{font-size:clamp(19px,2.6vw,25px);line-height:2.05;letter-spacing:.06em}
 .lead em{font-style:normal;color:var(--seal)}
-.sub{
-  margin-top:30px;font-size:14px;color:var(--ink2);letter-spacing:.14em;
-}
-.rule{width:44px;height:1px;background:var(--ink3);margin-top:28px;opacity:.7}
+.sub{margin-top:28px;font-size:14px;color:var(--ink2);letter-spacing:.14em}
+.rule{width:44px;height:1px;background:var(--ink3);margin-top:26px;opacity:.7}
 
-/* 印 */
 .seal{
-  position:absolute;top:clamp(40px,10vh,90px);right:0;
+  position:absolute;top:clamp(36px,9vh,86px);right:0;
   width:52px;height:52px;display:grid;place-items:center;
-  background:var(--seal);color:var(--paper);
-  font-size:27px;line-height:1;font-weight:500;
-  border-radius:3px;transform:rotate(-2.5deg);
+  background:var(--seal);color:var(--paper);font-size:27px;line-height:1;font-weight:500;
+  border-radius:3px;transform:rotate(-2.5deg);opacity:.88;user-select:none;
   box-shadow:inset 0 0 0 2px rgba(244,239,230,.35);
-  opacity:.88;
-  user-select:none;
 }
 
 /* 节 */
-section{padding:clamp(46px,8vh,72px) 0;border-top:1px solid var(--line)}
+section{padding:clamp(44px,7.5vh,70px) 0;border-top:1px solid var(--line)}
 .sec-title{
   display:flex;align-items:center;gap:14px;
-  font-size:15px;font-weight:400;letter-spacing:.4em;
-  color:var(--ink2);
-  margin-bottom:38px;
+  font-size:15px;font-weight:400;letter-spacing:.42em;color:var(--ink2);
+  margin-bottom:34px;
 }
 .sec-title .num{
-  width:28px;height:28px;flex:none;
-  display:grid;place-items:center;
-  border:1px solid var(--ink3);border-radius:50%;
-  font-size:12.5px;letter-spacing:0;color:var(--ink2);
+  width:28px;height:28px;flex:none;display:grid;place-items:center;
+  border:1px solid var(--ink3);border-radius:50%;font-size:12.5px;letter-spacing:0;
 }
 .sec-title .ln{flex:1;height:1px;background:var(--line)}
 
 /* 条目 */
 ol.works{list-style:none}
 ol.works li{
-  display:grid;
-  grid-template-columns:2.6em 1fr;
-  gap:0 16px;
-  padding:18px 0;
-  border-bottom:1px dashed var(--line);
+  display:grid;grid-template-columns:2.8em 1fr;gap:0 16px;
+  padding:17px 0;border-bottom:1px dashed var(--line);
 }
 ol.works li:last-child{border-bottom:0}
-ol.works .k{
-  grid-row:1 / span 2;
-  color:var(--ink3);font-size:13px;letter-spacing:.1em;
-  padding-top:.45em;
-}
-ol.works b{
-  font-weight:500;font-size:17.5px;letter-spacing:.05em;color:var(--ink);
-}
-ol.works p{
-  grid-column:2;
-  font-size:14.5px;color:var(--ink2);line-height:1.95;margin-top:2px;
-  letter-spacing:.02em;
-}
+ol.works .k{grid-row:1 / span 2;color:var(--ink3);font-size:13px;letter-spacing:.08em;padding-top:.5em}
+ol.works b{font-weight:500;font-size:17.5px;letter-spacing:.05em}
+ol.works p{grid-column:2;font-size:14.5px;color:var(--ink2);line-height:2;margin-top:3px;letter-spacing:.01em}
+ol.works p q{quotes:none;font-style:normal}
+
+/* 散记 */
+.notes p{font-size:15px;color:var(--ink2);line-height:2.15;letter-spacing:.03em;margin-bottom:14px}
+.notes p:last-child{margin-bottom:0}
 
 /* 工具 */
-.tools{
-  font-size:14.5px;color:var(--ink2);letter-spacing:.06em;line-height:2.4;
-}
-.tools i{font-style:normal;color:var(--ink3);padding:0 .5em}
+.tools{font-size:14.5px;color:var(--ink2);letter-spacing:.06em;line-height:2.5}
+.tools i{font-style:normal;color:var(--ink3);padding:0 .55em}
 
 /* 尾 */
 footer{
-  padding:clamp(60px,10vh,96px) 0 90px;
-  border-top:1px solid var(--line);
+  padding:clamp(56px,9vh,92px) 0 88px;border-top:1px solid var(--line);
   display:flex;flex-wrap:wrap;align-items:flex-end;gap:24px;
 }
-.quote{
-  font-size:clamp(21px,3.4vw,29px);
-  letter-spacing:.16em;line-height:1.75;
-  color:var(--ink);
-}
-.sig{
-  margin-left:auto;text-align:right;
-  font-size:13px;color:var(--ink2);letter-spacing:.2em;line-height:2.2;
-}
+.quote{font-size:clamp(21px,3.4vw,28px);letter-spacing:.16em;line-height:1.75}
+.sig{margin-left:auto;text-align:right;font-size:13px;color:var(--ink2);letter-spacing:.2em;line-height:2.2}
 .sig .stamp{
-  display:inline-block;margin-top:10px;
-  padding:2px 7px;border:1px solid var(--seal);color:var(--seal);
-  font-size:11.5px;letter-spacing:.1em;transform:rotate(-1.5deg);
+  display:inline-block;margin-top:10px;padding:2px 7px;
+  border:1px solid var(--seal);color:var(--seal);font-size:11.5px;letter-spacing:.1em;transform:rotate(-1.5deg);
 }
 
-/* 入场 */
 .fade{opacity:0;transform:translateY(10px);animation:fade .9s ease forwards}
 .fade.d1{animation-delay:.05s}.fade.d2{animation-delay:.22s}.fade.d3{animation-delay:.4s}
 @keyframes fade{to{opacity:1;transform:none}}
 
 @media (max-width:620px){
-  header.poem{grid-template-columns:1fr;gap:28px;min-height:0;padding-top:80px}
-  .name{writing-mode:horizontal-tb;font-size:clamp(64px,22vw,96px);letter-spacing:.04em}
-  .seal{width:44px;height:44px;font-size:23px;top:24px}
-  ol.works li{grid-template-columns:2.2em 1fr;gap:0 12px}
+  header.poem{grid-template-columns:1fr;gap:26px;min-height:0;padding-top:80px}
+  .name{writing-mode:horizontal-tb;font-size:clamp(62px,21vw,92px);letter-spacing:.04em}
+  .seal{width:44px;height:44px;font-size:23px;top:22px}
+  ol.works li{grid-template-columns:2.3em 1fr;gap:0 12px}
 }
-@media (prefers-reduced-motion:reduce){
-  .fade{animation:none;opacity:1;transform:none}
-}
+@media (prefers-reduced-motion:reduce){.fade{animation:none;opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -175,7 +124,7 @@ footer{
     <h1 class="name fade d1">tzk</h1>
     <div class="intro fade d2">
       <p class="lead">一个闲人。<br>手上有事就做，无事便躺。</p>
-      <p class="sub">爱拆东西，拆坏了修，修不好放着。</p>
+      <p class="sub">拆东西，写小工具，让机器替我把话说完。</p>
       <div class="rule"></div>
     </div>
   </header>
@@ -183,25 +132,35 @@ footer{
   <section class="fade d3">
     <h2 class="sec-title"><span class="num">一</span>所做<span class="ln"></span></h2>
     <ol class="works">
-      <li><span class="k">其一</span><b>电量小工具</b><p>给自己看电量用的，蓝牙连上去，读数将就，偶尔不准。</p></li>
-      <li><span class="k">其二</span><b>消息通道</b><p>接了条私信的路子，图个方便，能用就行。</p></li>
-      <li><span class="k">其三</span><b>语音替换</b><p>折腾过一阵微信语音，图一乐，后来不常动了。</p></li>
-      <li><span class="k">其四</span><b>看不见的桌面</b><p>把微信塞进没有屏幕的地方跑着，会挂，挂了再拉起来。</p></li>
-      <li><span class="k">其五</span><b>页面套壳</b><p>把网页包成一个小应用，省点流量，谈不上好看。</p></li>
-      <li><span class="k">其六</span><b>拆东西</b><p>偶尔拆开看看别人是怎么做的，学一点，多半是白拆。</p></li>
-      <li><span class="k">其七</span><b>随身网络</b><p>带了个折腾网络的随身环境，用得上的时候不多。</p></li>
-      <li><span class="k">其八</span><b>图与片</b><p>有人要就做点图、剪点片子，不求精，能交差。</p></li>
-      <li><span class="k">其九</span><b>话头接力</b><p>写了个让上下文能接下去的土法子，粗糙，将就着用。</p></li>
-      <li><span class="k">其十</span><b>旧机器</b><p>自己装的一台 Arch，天天修，修不完。</p></li>
-      <li><span class="k">十一</span><b>修站</b><p>帮一个站修过些毛病，没修完，人家后来也不提了。</p></li>
-      <li><span class="k">十二</span><b>小机器人</b><p>写过个回消息的，还算听话，偶尔犯轴。</p></li>
+      <li><span class="k">其一</span><b>电池小工具</b><p>手机上看电池，蓝牙直连 BMS，电芯的电压、温度、均衡状态都能读到。没有服务端，不接别人家的东西，自己开着就够用。</p></li>
+      <li><span class="k">其二</span><b>消息通道</b><p>把抖音私信接到自己的机器人上，本地起一个服务管收发，token 看着门，掉线了自己爬起来。</p></li>
+      <li><span class="k">其三</span><b>语音替换</b><p>抢在微信上传之前换上缓存里的文件，按住说话发出去的就是准备好的那段，语录可以，一首歌也可以。</p></li>
+      <li><span class="k">其四</span><b>看不见的桌面</b><p>Linux 版微信跑在一块没有屏幕的桌面上，靠辅助接口点按，数据直接读，挂了自己起来。</p></li>
+      <li><span class="k">其五</span><b>页面套壳</b><p>把一个站整段抓下来，放进小应用里，断了网也开得动，省流量，谈不上好看。</p></li>
+      <li><span class="k">其六</span><b>拆东西</b><p>安装包、脚本包、网页壳都拆过。版本之间对着看，改得动，也修得回来。</p></li>
+      <li><span class="k">其七</span><b>随身网络</b><p>随身带一个能折腾网络的环境，抓包、扫段、调试都在这一套里，用得上就掏出来。</p></li>
+      <li><span class="k">其八</span><b>图与片</b><p>图交给模型直出，片子用代码生成，海报上的中文字也能自己排上去。</p></li>
+      <li><span class="k">其九</span><b>话头接力</b><p>上下文快满了就把活交给下一段，交接单写清楚，接着往下做，不至于断在半路上。</p></li>
+      <li><span class="k">其十</span><b>旧机器</b><p>一台 Arch，平铺窗，输入法自己配，从空盘装到能用，天天还得修。</p></li>
+      <li><span class="k">十一</span><b>修站</b><p>一个内容站从头到尾修过一遍，性能、体验、内容分了几期，没一次修完。</p></li>
+      <li><span class="k">十二</span><b>小机器人</b><p>群里的消息自动回，断线重连，什么图能发什么图不能发，也定了规矩。</p></li>
     </ol>
   </section>
 
   <section class="fade d3">
-    <h2 class="sec-title"><span class="num">二</span>所用<span class="ln"></span></h2>
+    <h2 class="sec-title"><span class="num">二</span>散记<span class="ln"></span></h2>
+    <div class="notes">
+      <p>白天跟人话多，晚上倒安静，脑子里转些没用的，转着转着就有了新的活。</p>
+      <p>钱够花就出门兜一圈，不够就跑几单，都不算什么事。</p>
+      <p>不爱争。遇上说不通的，点点头就过去，不吵。</p>
+      <p>没有大道理，就图个自在。</p>
+    </div>
+  </section>
+
+  <section class="fade d3">
+    <h2 class="sec-title"><span class="num">三</span>所用<span class="ln"></span></h2>
     <p class="tools">
-      shell<i>·</i>python<i>·</i>javascript<i>·</i>kotlin<i>·</i>arch<i>·</i>docker<i>·</i>ffmpeg<i>·</i>wireshark<i>·</i>反编译<i>·</i>蓝牙
+      shell<i>·</i>python<i>·</i>javascript<i>·</i>kotlin<i>·</i>arch<i>·</i>docker<i>·</i>ffmpeg<i>·</i>wireshark<i>·</i>反编译<i>·</i>蓝牙<i>·</i>linux 桌面
     </p>
   </section>
 
